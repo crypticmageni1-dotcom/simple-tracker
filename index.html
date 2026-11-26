@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#0A3D2A">
+<meta name="description" content="M-TRACKER by MAGNATE CAPITAL">
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="css/style.css">
+<title>M-TRACKER</title>
+</head>
+<body>
+<div id="app">
+
+<section id="loginScreen" class="screen hidden">
+  <div class="brand">
+    <div class="brand-mark">M</div>
+    <h1>M-TRACKER</h1>
+    <p class="brand-sub">by MAGNATE CAPITAL</p>
+  </div>
+  <div class="trust-box"><strong>Your money is YOURS.</strong><p>We never touch your money. We only help you COUNT it. Your data stays on your phone.</p></div>
+  <div class="language-switch">
+    <button id="langEN" onclick="setLanguage('en')">English</button>
+    <button id="langSW" onclick="setLanguage('sw')">Kiswahili</button>
+  </div>
+  <div id="phoneStep" class="auth-step">
+    <h2 data-i18n="welcome">Welcome to M-TRACKER</h2>
+    <label data-i18n="phone">Enter your phone number</label>
+    <input id="phoneInput" type="tel" inputmode="numeric" maxlength="10" placeholder="07XX XXX XXX">
+    <button class="primary-button" onclick="requestOTP()">CONTINUE</button>
+  </div>
+  <div id="otpStep" class="auth-step hidden">
+    <h2>Enter OTP</h2><p class="muted">Demo OTP: <strong>1234</strong></p>
+    <input id="otpInput" type="tel" inputmode="numeric" maxlength="4" placeholder="••••">
+    <button class="primary-button" onclick="verifyOTP()">VERIFY</button>
+  </div>
+  <div id="createPinStep" class="auth-step hidden">
+    <h2>Create PIN</h2><div class="pin-field"><input id="pinInput" type="password" inputmode="numeric" maxlength="4" placeholder="••••"><button type="button" class="pin-eye" onclick="togglePinVisibility('pinInput',this)" aria-label="Show PIN">👁</button></div>
+    <button class="primary-button" onclick="createPIN()">CONTINUE</button>
+  </div>
+  <div id="confirmPinStep" class="auth-step hidden">
+    <h2>Confirm PIN</h2><div class="pin-field"><input id="confirmPinInput" type="password" inputmode="numeric" maxlength="4" placeholder="••••"><button type="button" class="pin-eye" onclick="togglePinVisibility('confirmPinInput',this)" aria-label="Show PIN">👁</button></div>
+    <button class="primary-button" onclick="confirmPIN()">FINISH</button>
+  </div>
+</section>
+
+<section id="pinScreen" class="screen hidden">
+  <div class="brand compact"><div class="brand-mark">M</div><h1>M-TRACKER</h1><p id="welcomeBack">Welcome back</p></div>
+  <div class="pin-login"><h2>Enter PIN</h2><div class="pin-field"><input id="loginPin" type="password" inputmode="numeric" maxlength="4" placeholder="••••"><button type="button" class="pin-eye" onclick="togglePinVisibility('loginPin',this)" aria-label="Show PIN">👁</button></div>
+  <button class="primary-button" onclick="unlockApp()">OPEN M-TRACKER</button></div>
+</section>
+
+<section id="homeScreen" class="screen hidden">
+<header class="topbar"><div><div class="logo-small">M</div><div><strong>M-TRACKER</strong><small>MAGNATE CAPITAL</small></div></div><button class="icon-button" onclick="lockApp()">🔒</button></header>
+<main class="home">
+<button class="money-button money-in" onclick="openMoneyIn()"><span class="money-icon">💰</span><span><strong>PESA IMEINGIA</strong><small>MONEY IN</small></span></button>
+<button class="money-button money-out" onclick="openMoneyOut()"><span class="money-icon">🛒</span><span><strong>PESA IMETOKA</strong><small>MONEY OUT</small></span></button>
+<button class="money-button money-today" onclick="openToday()"><span class="money-icon">📊</span><span><strong>PESA YANGU LEO</strong><small>MY MONEY TODAY</small></span></button>
+<a href="farmers.html" class="farmers-link">🌱 FARMERS - Buy Safe Fertilizer</a>
+</main></section>
+
+<section id="moneyScreen" class="screen hidden">
+<header class="simple-header"><button onclick="goHome()" class="back-button">←</button><h2 id="moneyTitle">MONEY IN</h2></header>
+<main class="money-entry">
+<div class="amount-display"><span>KSh</span><strong id="amountDisplay">0</strong></div>
+<div class="numpad">
+<button onclick="appendAmount('1')">1</button><button onclick="appendAmount('2')">2</button><button onclick="appendAmount('3')">3</button>
+<button onclick="appendAmount('4')">4</button><button onclick="appendAmount('5')">5</button><button onclick="appendAmount('6')">6</button>
+<button onclick="appendAmount('7')">7</button><button onclick="appendAmount('8')">8</button><button onclick="appendAmount('9')">9</button>
+<button onclick="clearAmount()">C</button><button onclick="appendAmount('0')">0</button><button onclick="deleteAmount()">⌫</button>
+</div>
+<div id="incomeCategories" class="category-grid">
+<button onclick="selectCategory('Sales',this)">🍅<span>Sales</span></button><button onclick="selectCategory('M-Pesa',this)">📱<span>M-Pesa</span></button>
+<button onclick="selectCategory('Salary',this)">💼<span>Salary</span></button><button onclick="selectCategory('Loan',this)">🏦<span>Loan</span></button><button onclick="selectCategory('Other',this)">➕<span>Other</span></button>
+</div>
+<div id="expenseCategories" class="category-grid hidden">
+<button onclick="selectCategory('Stock',this)">📦<span>Stock</span></button><button onclick="selectCategory('Food',this)">🍲<span>Food</span></button>
+<button onclick="selectCategory('Rent',this)">🏠<span>Rent</span></button><button onclick="selectCategory('Debt',this)">💳<span>Debt</span></button><button onclick="selectCategory('Transport',this)">🚌<span>Transport</span></button><button onclick="selectCategory('Other',this)">➕<span>Other</span></button>
+</div>
+<button class="save-button" onclick="saveMoney()">SAVE</button>
+</main></section>
+
+<section id="todayScreen" class="screen hidden">
+<header class="simple-header"><button onclick="goHome()" class="back-button">←</button><h2>PESA YANGU LEO</h2></header>
+<main class="today"><div id="todaySentence" class="today-sentence"></div><div class="period-summary"><p id="weekProfit"></p><p id="monthProfit"></p></div>
+<div id="smartTip" class="smart-tip"></div>
+<div class="today-actions">
+<button class="secondary-action" onclick="openMoneyIn()">➕ Add transaction</button>
+<button class="secondary-action danger-action" onclick="deleteTodaysData()">🗄️ Delete today's data</button>
+</div>
+<button class="details-link" onclick="showLedger()">See Details</button>
+<button class="details-link" onclick="openVault()">🔐 Vault</button>
+</main></section>
+
+<section id="ledgerScreen" class="screen hidden">
+<header class="simple-header"><button onclick="openToday()" class="back-button">←</button><h2>DETAILS</h2></header><main><div id="ledgerList" class="ledger-list"></div></main>
+</section>
+
+<section id="vaultScreen" class="screen hidden">
+<header class="simple-header"><button onclick="openToday()" class="back-button">←</button><h2>🔐 VAULT</h2></header>
+<main class="vault">
+<div id="vaultLock" class="vault-card"><h2>Vault is locked</h2><p class="muted">Your Vault stays on this device. Enter your M-TRACKER PIN.</p><input id="vaultPin" type="password" inputmode="numeric" maxlength="4" placeholder="••••"><button class="primary-button" onclick="unlockVault()">OPEN VAULT</button></div>
+<div id="vaultContent" class="hidden"><div id="vaultStatus" class="vault-status"></div><div id="vaultList" class="ledger-list"></div><button class="secondary-button" onclick="upgradeVault()">UPGRADE +7 DAYS — KSh 19</button></div>
+</main></section>
+
+<section id="mpesaScreen" class="screen hidden">
+<header class="simple-header"><button onclick="goHome()" class="back-button">←</button><h2>M-PESA</h2></header>
+<main class="mpesa"><h2>Forward M-Pesa SMS</h2><p class="muted">Paste the M-Pesa message here.</p>
+<textarea id="mpesaText" placeholder="Paste M-Pesa SMS..."></textarea><button class="primary-button" onclick="parseMpesaMessage()">READ MESSAGE</button><div id="mpesaResult" class="mpesa-result hidden"></div></main>
+</section>
+
+<section id="successScreen" class="screen hidden">
+<div class="success"><div class="success-icon">✓</div><h1>Saved!</h1><p id="successMessage">Money saved.</p><button class="primary-button" onclick="goHome()">HOME</button></div>
+</section>
+
+</div>
+<script src="js/auth.js"></script><script src="js/autopilot.js"></script><script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "name":"M-TRACKER by MAGNATE CAPITAL",
+  "short_name":"M-TRACKER",
+  "description":"Your Simple Secure Money Brain",
+  "start_url":"./index.html",
+  "display":"standalone",
+  "background_color":"#FFFFFF",
+  "theme_color":"#0A3D2A",
+  "orientation":"portrait",
+  "lang":"en-KE",
+  "icons":[]
+}

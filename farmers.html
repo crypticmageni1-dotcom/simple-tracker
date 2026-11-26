@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0A3D2A"><link rel="manifest" href="manifest.json"><link rel="stylesheet" href="css/style.css"><title>M-TRACKER Farmers</title></head>
+<body><section class="screen"><header class="simple-header"><a href="index.html" class="back-button" style="display:flex;align-items:center;justify-content:center;text-decoration:none">←</a><h2>FARMERS</h2></header><main>
+<div class="warning">⚠️ NEVER pay outside M-TRACKER.<br><br>Your money is held safely until you confirm you received your fertilizer.</div>
+<h2>Safe Fertilizer</h2>
+<div class="farmer-card"><h3>Verified Seller A</h3><p>📍 Nakuru</p><p>🌱 Fertilizer</p><p class="price">KSh 5,000</p><p>⭐⭐⭐⭐⭐</p><button class="primary-button" onclick="selectSeller('A')">BUY SAFELY</button></div>
+<div class="farmer-card"><h3>Verified Seller B</h3><p>📍 Nakuru</p><p>🌱 Same fertilizer</p><p class="price">KSh 4,500</p><p>⭐⭐⭐⭐⭐</p><button class="primary-button" onclick="selectSeller('B')">BUY SAFELY</button></div>
+<div class="farmer-card"><strong>💰 Save KSh 500</strong><p>Seller B is KSh 500 cheaper for the same fertilizer.</p></div>
+<h2>Farmer Profit</h2><label>Acres</label><input id="acres" type="number" min="0" inputmode="decimal" placeholder="2"><label>Fertilizer Cost</label><input id="fertilizerCost" type="number" min="0" inputmode="numeric" placeholder="5000"><label>Expected Harvest Price</label><input id="harvestPrice" type="number" min="0" inputmode="numeric" placeholder="30000"><button class="primary-button" onclick="calculateFarmProfit()">CALCULATE</button><div id="farmResult" class="smart-tip hidden"></div>
+</main></section>
+<script>
+function selectSeller(seller){alert("Safe payment will be connected to M-Pesa Daraja in the production marketplace.")}
+function calculateFarmProfit(){const a=Number(document.getElementById("acres").value),c=Number(document.getElementById("fertilizerCost").value),h=Number(document.getElementById("harvestPrice").value);if(!a||!c||!h){alert("Enter all numbers.");return}const profit=(h*a)-(c*a),r=document.getElementById("farmResult");r.classList.remove("hidden");r.textContent=`Your estimated profit is KSh ${profit.toLocaleString("en-KE")}.`}
+</script></body></html>
